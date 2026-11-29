@@ -20,7 +20,7 @@ import {
 const ease = [0.19, 0.76, 0.24, 1] as const;
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease },
 });
@@ -38,8 +38,8 @@ export function Slide21Sep03() {
         >
           03
         </motion.div>
-        <div className="w-12 h-12 rounded-xl bg-white/80 border border-[#3f533e]/20 text-[#96583e] grid place-items-center">
-          <Cog className="w-6 h-6" />
+        <div className="credit-number w-12 h-12 text-[#96583e]">
+          <Cog className="w-5 h-5" />
         </div>
       </div>
       <motion.p {...fadeUp(0.1)} className="slide-eyebrow">
@@ -57,14 +57,13 @@ export function Slide21Sep03() {
 }
 
 /* =========================================================
-   SLIDE 22 — Environnement et technologies utilisées
+   SLIDE 22 — Environnement et technologies utilisées (3 colonnes ouvertes)
    ========================================================= */
 export function Slide22Technologies() {
   const columns = [
     {
       title: "Frontend",
       icon: Layers,
-      accent: "#334637",
       items: [
         { name: "React 19", tag: "UI SPA" },
         { name: "TypeScript", tag: "Typage statique" },
@@ -75,7 +74,6 @@ export function Slide22Technologies() {
     {
       title: "Backend",
       icon: Server,
-      accent: "#96583e",
       items: [
         { name: "Node.js", tag: "Runtime JS" },
         { name: "Express 5", tag: "API REST" },
@@ -86,7 +84,6 @@ export function Slide22Technologies() {
     {
       title: "Données & outils",
       icon: Wrench,
-      accent: "#57664d",
       items: [
         { name: "MongoDB", tag: "Base NoSQL" },
         { name: "Git", tag: "Versionning" },
@@ -97,7 +94,7 @@ export function Slide22Technologies() {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -108,34 +105,25 @@ export function Slide22Technologies() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {columns.map((col, idx) => {
           const Icon = col.icon;
           return (
-            <motion.div key={col.title} {...fadeUp(0.15 + idx * 0.1)} className="slide-card p-5 flex flex-col gap-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#3f533e]/15">
-                <div
-                  className="w-10 h-10 rounded-xl text-white grid place-items-center"
-                  style={{ backgroundColor: col.accent }}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h2 className="text-lg font-extrabold text-[#253a2e]">{col.title}</h2>
+            <motion.div key={col.title} {...fadeUp(0.15 + idx * 0.09)} className="space-y-2">
+              <div className="section-heading">
+                <Icon className="w-4 h-4 text-[#96583e]" />
+                <span>{col.title}</span>
               </div>
-
-              <div className="grid grid-cols-1 gap-2.5">
+              <ul className="divide-y divide-[#3f533e]/18">
                 {col.items.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/75 border border-[#3f533e]/15"
-                  >
-                    <span className="text-sm font-extrabold text-[#253a2e]">{tech.name}</span>
+                  <li key={tech.name} className="flex items-center justify-between py-3">
+                    <span className="text-sm sm:text-base font-extrabold text-[#253a2e]">{tech.name}</span>
                     <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#96583e]">
                       {tech.tag}
                     </span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           );
         })}
@@ -145,7 +133,7 @@ export function Slide22Technologies() {
 }
 
 /* =========================================================
-   SLIDE 23 — Les redevances gérées et leur calcul
+   SLIDE 23 — Les redevances gérées et leur calcul (Editorial)
    ========================================================= */
 export function Slide23Redevances() {
   const redevances = [
@@ -167,7 +155,7 @@ export function Slide23Redevances() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -178,32 +166,37 @@ export function Slide23Redevances() {
         </motion.h1>
       </div>
 
-      {/* 8 redevances */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      {/* 8 redevances in clean hairline grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-1">
         {redevances.map((r, idx) => (
-          <motion.div key={r.name} {...fadeUp(0.12 + idx * 0.04)} className="slide-card px-3.5 py-2.5">
+          <motion.div key={r.name} {...fadeUp(0.1 + idx * 0.03)} className="py-2.5 border-t border-[#3f533e]/20">
             <div className="text-sm font-extrabold text-[#253a2e]">{r.name}</div>
-            <div className="text-[11px] text-[#96583e] font-semibold mt-0.5">{r.unit}</div>
-            <div className="font-mono-label text-[10px] text-[#57664d] mt-0.5">{r.src}</div>
+            <div className="text-[11px] text-[#96583e] font-semibold">{r.unit}</div>
+            <div className="font-mono-label text-[10px] text-[#57664d]">{r.src}</div>
           </motion.div>
         ))}
       </div>
 
       {/* 4-step engine */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-        {steps.map((s, idx) => (
-          <motion.div key={s.num} {...fadeUp(0.35 + idx * 0.06)} className="slide-card-dark p-3.5">
-            <div className="flex items-center gap-2">
-              <span className="font-mono-label text-xs font-bold text-[#d98a64]">{s.num}</span>
-              <h3 className="text-xs sm:text-sm font-extrabold text-[#fbfaed]">{s.title}</h3>
-            </div>
-            <p className="text-[11px] sm:text-xs text-[#d4dfc3] mt-1.5 leading-relaxed">{s.desc}</p>
-          </motion.div>
-        ))}
+      <div>
+        <div className="section-heading mb-2">
+          <Cog className="w-3.5 h-3.5 text-[#96583e]" />
+          <span>Moteur de calcul — 4 étapes</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {steps.map((s, idx) => (
+            <motion.div key={s.num} {...fadeUp(0.32 + idx * 0.06)} className="pt-2">
+              <div className="flex items-center gap-2">
+                <span className="font-mono-label text-xs font-bold text-[#96583e]">{s.num}</span>
+                <h3 className="text-sm font-extrabold text-[#253a2e]">{s.title}</h3>
+              </div>
+              <p className="text-xs text-[#4d5d51] mt-1 leading-relaxed">{s.desc}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      {/* Business rules */}
-      <motion.div {...fadeUp(0.55)} className="slide-card-accent px-4 py-2.5 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs font-semibold text-[#253a2e]">
+      <motion.div {...fadeUp(0.54)} className="ed-note flex flex-wrap items-center gap-x-6 gap-y-1 text-xs font-semibold text-[#253a2e]">
         <span className="font-mono-label uppercase text-[#96583e]">Règles de gestion :</span>
         <span>• Stationnement : durée arrondie à l&apos;heure supérieure.</span>
         <span>• Avitaillement : facturé au fournisseur, pas à la compagnie.</span>
@@ -245,7 +238,7 @@ export function Slide24Workflow() {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -257,14 +250,18 @@ export function Slide24Workflow() {
       </div>
 
       {/* Déclaration State Machine */}
-      <motion.div {...fadeUp(0.14)} className="slide-card p-4 space-y-3">
-        <div className="font-mono-label text-[11px] uppercase tracking-[0.12em] font-bold text-[#334637]">
-          Cycle de la déclaration
+      <motion.div {...fadeUp(0.14)} className="space-y-3">
+        <div className="section-heading">
+          <span>Cycle de la déclaration</span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {declStates.map((st, i) => (
-            <div key={st.name} className="flex items-center gap-2">
-              <div className={`px-3.5 py-2 rounded-xl border ${i === 3 ? "bg-[#334637] text-[#fbfaed] border-[#334637]" : "bg-white/85 border-[#3f533e]/25 text-[#253a2e]"}`}>
+            <div key={st.name} className="flex items-center gap-2.5">
+              <div
+                className={`px-4 py-2 rounded-lg border ${
+                  i === 3 ? "bg-[#334637] text-[#fbfaed] border-[#334637]" : "border-[#3f533e]/30 text-[#253a2e]"
+                }`}
+              >
                 <div className="text-xs sm:text-sm font-extrabold">{st.name}</div>
                 <div className={`text-[10px] ${i === 3 ? "text-[#d4dfc3]" : "text-[#57664d]"}`}>{st.sub}</div>
               </div>
@@ -279,7 +276,7 @@ export function Slide24Workflow() {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#4d5d51] pt-1 border-t border-[#3f533e]/12">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#4d5d51]">
           <span className="inline-flex items-center gap-1.5">
             <RotateCcw className="w-3.5 h-3.5 text-[#96583e]" />
             <strong>Renvoyer (commentaire obligatoire)</strong> → À corriger (re-modifiable) → Corriger puis re-soumettre
@@ -289,14 +286,14 @@ export function Slide24Workflow() {
       </motion.div>
 
       {/* Facture Cycle */}
-      <motion.div {...fadeUp(0.24)} className="slide-card-accent px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <motion.div {...fadeUp(0.24)} className="ed-note flex flex-wrap items-center justify-between gap-3 py-1">
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-[#253a2e]">
           <span className="font-mono-label text-[11px] uppercase text-[#96583e] mr-1">Cycle facture :</span>
-          <span className="px-2.5 py-1 rounded-lg bg-white/80 border border-[#3f533e]/20">Brouillon</span>
+          <span>Brouillon</span>
           <ArrowRight className="w-3.5 h-3.5 text-[#96583e]" />
-          <span className="px-2.5 py-1 rounded-lg bg-white/80 border border-[#3f533e]/20">Émise</span>
+          <span>Émise</span>
           <ArrowRight className="w-3.5 h-3.5 text-[#96583e]" />
-          <span className="px-2.5 py-1 rounded-lg bg-[#334637] text-[#fbfaed]">Payée</span>
+          <span className="text-[#334637] underline decoration-[#96583e] decoration-2 underline-offset-4">Payée</span>
         </div>
         <span className="text-xs text-[#4d5d51]">
           <strong>Annulée :</strong> possible tant que non payée (<code className="font-mono-label text-[#96583e]">factures:annuler</code>)
@@ -304,21 +301,21 @@ export function Slide24Workflow() {
       </motion.div>
 
       {/* Roles */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {roles.map((r, idx) => {
           const Icon = r.icon;
           return (
-            <motion.div key={r.role} {...fadeUp(0.32 + idx * 0.08)} className="slide-card p-4 flex flex-col gap-2">
+            <motion.div
+              key={r.role}
+              {...fadeUp(0.32 + idx * 0.08)}
+              className="pt-3.5 border-t border-[#3f533e]/22 flex flex-col gap-1.5"
+            >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#334637] text-[#fbfaed] grid place-items-center shrink-0">
-                  <Icon className="w-4 h-4" />
-                </div>
+                <Icon className="w-4 h-4 text-[#96583e] shrink-0" />
                 <h3 className="text-sm font-extrabold text-[#253a2e]">{r.role}</h3>
               </div>
               <p className="text-xs text-[#4d5d51] leading-relaxed">{r.desc}</p>
-              <code className="font-mono-label text-[10px] text-[#96583e] bg-[#96583e]/10 px-2 py-1 rounded w-fit">
-                {r.perm}
-              </code>
+              <code className="font-mono-label text-[10px] text-[#96583e]">{r.perm}</code>
             </motion.div>
           );
         })}
@@ -340,7 +337,7 @@ export function Slide25Apercu() {
         "Répartition par type de redevance",
         "Widgets et KPI selon le rôle",
       ],
-      mockLabel: "KPI · Prévisionnel vs Réalisé",
+      mockLabel: "Capture · Tableau de bord",
     },
     {
       icon: FileSpreadsheet,
@@ -350,7 +347,7 @@ export function Slide25Apercu() {
         "Mouvements de vol par aéronef",
         "Redevances calculées automatiquement",
       ],
-      mockLabel: "Import FSA · Contrôle auto",
+      mockLabel: "Capture · Import FSA",
     },
     {
       icon: Receipt,
@@ -360,12 +357,12 @@ export function Slide25Apercu() {
         "Statuts : émise, payée, annulée",
         "Historique par client / aéroport",
       ],
-      mockLabel: "Facture PDF · Suivi paiements",
+      mockLabel: "Capture · Facturation PDF",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -376,21 +373,19 @@ export function Slide25Apercu() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
         {modules.map((m, idx) => {
           const Icon = m.icon;
           return (
-            <motion.div key={m.title} {...fadeUp(0.15 + idx * 0.09)} className="slide-card p-4 flex flex-col gap-3">
-              {/* Screenshot frame placeholder */}
-              <div className="h-28 rounded-xl bg-gradient-to-br from-[#334637]/10 via-white/80 to-[#96583e]/10 border border-dashed border-[#3f533e]/30 flex flex-col items-center justify-center gap-1.5 text-[#4d5d51]">
-                <Monitor className="w-6 h-6 text-[#96583e]" />
+            <motion.div key={m.title} {...fadeUp(0.15 + idx * 0.09)} className="flex flex-col gap-3">
+              {/* Emplacement capture d'écran */}
+              <div className="h-28 rounded-xl bg-white/45 border border-dashed border-[#3f533e]/35 flex flex-col items-center justify-center gap-1.5 text-[#4d5d51]">
+                <Monitor className="w-5 h-5 text-[#96583e]" />
                 <span className="font-mono-label text-[10px] uppercase tracking-wider">{m.mockLabel}</span>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#334637] text-[#fbfaed] grid place-items-center shrink-0">
-                  <Icon className="w-4 h-4" />
-                </div>
+              <div className="flex items-center gap-2 pt-1">
+                <Icon className="w-4 h-4 text-[#96583e] shrink-0" />
                 <h2 className="text-base font-extrabold text-[#253a2e]">{m.title}</h2>
               </div>
 
@@ -407,11 +402,11 @@ export function Slide25Apercu() {
         })}
       </div>
 
-      <motion.div {...fadeUp(0.45)} className="slide-card-accent p-4 text-xs sm:text-sm text-[#253a2e] leading-relaxed">
+      <motion.p {...fadeUp(0.45)} className="ed-note text-xs sm:text-sm text-[#253a2e] leading-relaxed">
         <strong>Autres modules :</strong> Les modules Passager, RBFA, Balisage, Avitaillement et Stationnement groupé,
         la planification (programmes de vols, estimations, comparaisons) et l&apos;administration (utilisateurs, rôles,
         audit) complètent la plateforme — ils seront présentés lors de la démonstration.
-      </motion.div>
+      </motion.p>
     </div>
   );
 }
@@ -429,8 +424,8 @@ export function Slide26Sep04() {
         >
           04
         </motion.div>
-        <div className="w-12 h-12 rounded-xl bg-white/80 border border-[#3f533e]/20 text-[#96583e] grid place-items-center">
-          <Monitor className="w-6 h-6" />
+        <div className="credit-number w-12 h-12 text-[#96583e]">
+          <Monitor className="w-5 h-5" />
         </div>
       </div>
       <motion.p {...fadeUp(0.1)} className="slide-eyebrow">
@@ -443,7 +438,7 @@ export function Slide26Sep04() {
       <motion.p {...fadeUp(0.18)} className="text-lg sm:text-xl text-[#4d5d51] font-medium">
         Aperçu de la plateforme en fonctionnement
       </motion.p>
-      <motion.div {...fadeUp(0.28)} className="slide-card-accent p-4 sm:p-5 max-w-2xl">
+      <motion.div {...fadeUp(0.28)} className="ed-note max-w-2xl">
         <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#96583e] font-bold">
           Scénario de démonstration
         </div>
@@ -457,7 +452,7 @@ export function Slide26Sep04() {
 }
 
 /* =========================================================
-   SLIDE 27 — Conclusion et perspectives
+   SLIDE 27 — Conclusion et perspectives (2 colonnes ouvertes)
    ========================================================= */
 export function Slide27Conclusion() {
   const realisations = [
@@ -476,7 +471,7 @@ export function Slide27Conclusion() {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -487,15 +482,15 @@ export function Slide27Conclusion() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <motion.div {...fadeUp(0.16)} className="slide-card p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#3f533e]/15">
-            <CheckCircle2 className="w-5 h-5 text-[#334637]" />
-            <h2 className="text-lg font-extrabold text-[#334637]">Ce qui a été réalisé</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <motion.div {...fadeUp(0.16)} className="space-y-3">
+          <div className="section-heading">
+            <CheckCircle2 className="w-4 h-4 text-[#334637]" />
+            <span className="text-[#334637]">Ce qui a été réalisé</span>
           </div>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-[#3f533e]/18">
             {realisations.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-[#253a2e] leading-relaxed">
+              <li key={item} className="flex items-start gap-3 py-3 text-sm text-[#253a2e] leading-relaxed">
                 <CheckCircle2 className="w-4 h-4 text-[#57664d] mt-1 shrink-0" />
                 <span>{item}</span>
               </li>
@@ -503,15 +498,15 @@ export function Slide27Conclusion() {
           </ul>
         </motion.div>
 
-        <motion.div {...fadeUp(0.24)} className="slide-card-dark p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-white/15">
-            <Lightbulb className="w-5 h-5 text-[#d98a64]" />
-            <h2 className="text-lg font-extrabold text-[#fbfaed]">Perspectives d&apos;évolution</h2>
+        <motion.div {...fadeUp(0.24)} className="space-y-3">
+          <div className="section-heading">
+            <Lightbulb className="w-4 h-4 text-[#96583e]" />
+            <span className="text-[#96583e]">Perspectives d&apos;évolution</span>
           </div>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-[#3f533e]/18">
             {perspectives.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-[#d4dfc3] leading-relaxed">
-                <Sparkles className="w-4 h-4 text-[#d98a64] mt-1 shrink-0" />
+              <li key={item} className="flex items-start gap-3 py-3 text-sm text-[#253a2e] leading-relaxed">
+                <Sparkles className="w-4 h-4 text-[#96583e] mt-1 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -523,15 +518,16 @@ export function Slide27Conclusion() {
 }
 
 /* =========================================================
-   SLIDE 28 — Remerciements et questions (Atterrissage)
+   SLIDE 28 — Remerciements et questions (Atterrissage, épuré)
    ========================================================= */
 export function Slide28Fin() {
   return (
     <div className="flex flex-col justify-center max-w-2xl gap-6 py-6">
-      <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#334637] text-[#fbfaed] w-fit">
-        <PlaneLanding className="w-4 h-4 text-[#d98a64]" />
-        <span className="font-mono-label text-[11px] uppercase tracking-[0.14em]">Atterrissage · Fin de présentation</span>
-      </motion.div>
+      <motion.p {...fadeUp(0)} className="slide-eyebrow">
+        <span className="slide-eyebrow-rule" />
+        <PlaneLanding className="w-4 h-4 text-[#96583e]" />
+        Atterrissage · Fin de présentation
+      </motion.p>
 
       <div>
         <motion.h1 {...fadeUp(0.1)} className="slide-title text-5xl sm:text-7xl leading-[0.98]">
@@ -542,7 +538,7 @@ export function Slide28Fin() {
         </motion.p>
       </div>
 
-      <motion.div {...fadeUp(0.32)} className="slide-card p-5 space-y-1.5 max-w-xl">
+      <motion.div {...fadeUp(0.32)} className="ed-note space-y-1 max-w-xl">
         <div className="text-lg font-extrabold text-[#253a2e]">FENOFITIAVANA Harilalao Patricia</div>
         <div className="text-sm font-semibold text-[#4d5d51]">
           Master Informatique — Parcours Génie Logiciel et Bases de Données

@@ -4,6 +4,7 @@ import {
   Calendar,
   CheckCircle2,
   Cog,
+  Compass,
   FileSpreadsheet,
   GraduationCap,
   Handshake,
@@ -27,38 +28,23 @@ import { LogoADEMA, LogoENI, LogoUnivFianar } from "../components/Visuals";
 const ease = [0.19, 0.76, 0.24, 1] as const;
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease },
 });
 
 /* =========================================================
-   SLIDE 1 — Avant de commencer
+   SLIDE 1 — Avant de commencer (Editorial, sans cartes)
    ========================================================= */
 export function Slide01AvantDeCommencer() {
   const consignes = [
-    {
-      icon: Smartphone,
-      num: "01",
-      title: "Téléphone en mode silencieux",
-      text: "Merci de mettre votre téléphone en mode silencieux",
-    },
-    {
-      icon: Users,
-      num: "02",
-      title: "Temps d'échanges",
-      text: "Les échanges auront lieu en fin de présentation",
-    },
-    {
-      icon: Route,
-      num: "03",
-      title: "Confort de l'auditoire",
-      text: "Merci d'éviter les déplacements pendant l'exposé",
-    },
+    { icon: Smartphone, num: "01", text: "Merci de mettre votre téléphone en mode silencieux" },
+    { icon: Users, num: "02", text: "Les échanges auront lieu en fin de présentation" },
+    { icon: Route, num: "03", text: "Merci d'éviter les déplacements pendant l'exposé" },
   ];
 
   return (
-    <div className="flex flex-col justify-between gap-6 max-w-5xl">
+    <div className="flex flex-col justify-between gap-7 max-w-4xl">
       <div className="max-w-2xl">
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -72,47 +58,46 @@ export function Slide01AvantDeCommencer() {
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {consignes.map((c, idx) => {
-          const Icon = c.icon;
-          return (
-            <motion.div
-              key={c.num}
-              {...fadeUp(0.22 + idx * 0.09)}
-              className="slide-card p-5 flex flex-col gap-3.5 hover:-translate-y-1 transition-transform"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-xl bg-[#334637] text-[#fbfaed] grid place-items-center">
-                  <Icon className="w-5 h-5" />
+      <div>
+        <div className="section-heading mb-2">
+          <Plane className="w-3.5 h-3.5 text-[#96583e]" />
+          <span>Consignes de salle</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
+          {consignes.map((c, idx) => {
+            const Icon = c.icon;
+            return (
+              <motion.div
+                key={c.num}
+                {...fadeUp(0.22 + idx * 0.09)}
+                className="flex items-start gap-3.5 py-4 border-t border-[#3f533e]/20"
+              >
+                <div className="credit-number text-[#96583e]">
+                  <Icon className="w-4 h-4" />
                 </div>
-                <span className="font-mono-label text-xs text-[#96583e] font-semibold">{c.num}</span>
-              </div>
-              <p className="text-[15px] font-bold text-[#253a2e] leading-snug">{c.text}</p>
-            </motion.div>
-          );
-        })}
+                <div className="space-y-1">
+                  <span className="font-mono-label text-[10px] tracking-[0.14em] text-[#96583e]">{c.num}</span>
+                  <p className="text-[15px] font-bold text-[#253a2e] leading-snug">{c.text}</p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
 
-      <motion.div
-        {...fadeUp(0.5)}
-        className="slide-card-accent px-5 py-3.5 flex items-center gap-3 max-w-2xl"
-      >
-        <Plane className="w-4 h-4 text-[#96583e] shrink-0" />
-        <p className="text-sm font-semibold text-[#253a2e]">
-          Merci pour votre bienveillance et votre écoute durant cette présentation.
-        </p>
-      </motion.div>
+      <motion.p {...fadeUp(0.5)} className="ed-note text-sm sm:text-base font-medium max-w-2xl">
+        Merci pour votre bienveillance et votre écoute durant cette présentation.
+      </motion.p>
     </div>
   );
 }
 
 /* =========================================================
-   SLIDE 2 — Page de garde
+   SLIDE 2 — Page de garde (Editorial, épuré)
    ========================================================= */
 export function Slide02PageDeGarde() {
   return (
-    <div className="flex flex-col justify-between gap-5">
-      {/* Institutional Logos */}
+    <div className="flex flex-col justify-between gap-6">
       <motion.div {...fadeUp(0)} className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <LogoUnivFianar />
@@ -121,9 +106,11 @@ export function Slide02PageDeGarde() {
         <LogoADEMA />
       </motion.div>
 
-      {/* Main Title Block */}
       <div className="max-w-4xl space-y-3">
-        <motion.div {...fadeUp(0.08)} className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#57664d]">
+        <motion.div
+          {...fadeUp(0.08)}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#57664d]"
+        >
           <span className="font-semibold text-[#253a2e]">UNIVERSITÉ DE FIANARANTSOA</span>
           <span>·</span>
           <span>ÉCOLE NATIONALE D&apos;INFORMATIQUE</span>
@@ -136,41 +123,36 @@ export function Slide02PageDeGarde() {
 
         <motion.h1
           {...fadeUp(0.2)}
-          className="slide-title text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.06] text-[#253a2e]"
+          className="slide-title text-3xl sm:text-5xl lg:text-[3.45rem] leading-[1.05] text-[#253a2e]"
         >
           Conception et développement d&apos;une application pour gestion des{" "}
           <span className="text-[#96583e]">redevances aéroportuaires</span> avec statistiques et prévisions assistées par IA
         </motion.h1>
 
-        <motion.div {...fadeUp(0.28)} className="flex flex-wrap items-center gap-2.5 pt-1">
-          <span className="px-3 py-1 rounded-full bg-[#334637] text-[#fbfaed] text-xs font-bold">
-            Cas de la société ADEMA — Aéroports De Madagascar
-          </span>
-          <span className="px-3 py-1 rounded-full bg-white/80 border border-[#3f533e]/25 text-xs font-semibold text-[#253a2e]">
-            Mention : Informatique
-          </span>
-          <span className="px-3 py-1 rounded-full bg-white/80 border border-[#3f533e]/25 text-xs font-semibold text-[#253a2e]">
-            Parcours : Ingénierie Logicielle et Système d&apos;Information
-          </span>
+        <motion.div {...fadeUp(0.28)} className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-2 text-xs sm:text-sm text-[#4d5d51]">
+          <span className="font-bold text-[#253a2e]">Cas de la société ADEMA — Aéroports De Madagascar</span>
+          <span className="text-[#96583e]">•</span>
+          <span>Mention : <strong>Informatique</strong></span>
+          <span className="text-[#96583e]">•</span>
+          <span>Parcours : <strong>Ingénierie Logicielle et Système d&apos;Information</strong></span>
         </motion.div>
       </div>
 
-      {/* Presenter & Dates */}
       <motion.div
         {...fadeUp(0.36)}
-        className="slide-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl pt-4 border-t border-[#3f533e]/22"
       >
         <div>
           <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#96583e]">Présenté par</div>
-          <div className="text-base font-extrabold text-[#253a2e] mt-0.5">FENOFITIAVANA Harilalao Patricia</div>
+          <div className="text-base font-extrabold text-[#253a2e] mt-1">FENOFITIAVANA Harilalao Patricia</div>
         </div>
         <div>
           <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#57664d]">Année universitaire</div>
-          <div className="text-base font-bold text-[#253a2e] mt-0.5">2025 – 2026</div>
+          <div className="text-base font-bold text-[#253a2e] mt-1">2025 – 2026</div>
         </div>
         <div>
           <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#57664d]">Date de soutenance</div>
-          <div className="text-base font-bold text-[#253a2e] mt-0.5">4 décembre 2026</div>
+          <div className="text-base font-bold text-[#253a2e] mt-1">4 décembre 2026</div>
         </div>
       </motion.div>
     </div>
@@ -178,7 +160,7 @@ export function Slide02PageDeGarde() {
 }
 
 /* =========================================================
-   SLIDE 3 — Remerciements (Corrigé : mémoire & soutenance, plus "voyage")
+   SLIDE 3 — Remerciements (Design ORIGINAL préservé, seul le texte corrigé)
    ========================================================= */
 export function Slide03Remerciements() {
   const people = [
@@ -191,56 +173,54 @@ export function Slide03Remerciements() {
   ];
 
   return (
-    <div className="flex flex-col justify-between gap-4">
+    <div className="flex flex-col justify-between gap-5">
       <div className="max-w-2xl">
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
-          Reconnaissance académique &amp; professionnelle
+          Soutenance de fin d&apos;études
         </motion.p>
-        <motion.h1 {...fadeUp(0.08)} className="slide-title text-5xl sm:text-7xl mt-1.5">
+        <motion.h1 {...fadeUp(0.08)} className="slide-title text-6xl sm:text-8xl mt-1">
           Remerciements<span className="text-[#ab694b]">.</span>
         </motion.h1>
-        <motion.p {...fadeUp(0.15)} className="text-sm sm:text-base text-[#4d5d51] font-medium mt-2">
-          À celles et ceux qui ont accompagné et soutenu la réalisation de ce mémoire de fin d&apos;études.
+        <motion.p {...fadeUp(0.15)} className="text-base sm:text-lg text-[#4d5d51] font-medium mt-2">
+          À celles et ceux qui ont accompagné et soutenu la réalisation de ce mémoire.
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5">
-        {people.map((person, idx) => (
-          <motion.div
-            key={person.name}
-            {...fadeUp(0.2 + idx * 0.06)}
-            className="slide-card px-4 py-3 flex items-center gap-3.5"
-          >
-            <div className="w-9 h-9 rounded-full bg-[#334637]/10 border border-[#334637]/25 text-[#96583e] grid place-items-center shrink-0">
-              <Handshake className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm sm:text-[15px] font-extrabold text-[#253a2e] leading-snug truncate">
-                {person.name}
-              </p>
-              <p className="text-xs sm:text-[13px] text-[#4d5d51] font-medium leading-snug">
-                {person.role}
-              </p>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <section aria-labelledby="acknowledgments-title">
+        <div className="section-heading">
+          <Compass className="w-4 h-4 text-[#96583e]" />
+          <h2 id="acknowledgments-title">Avec toute ma gratitude</h2>
+        </div>
 
-      <motion.div {...fadeUp(0.58)} className="slide-card-accent px-5 py-3.5">
-        <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed font-medium">
-          Ma reconnaissance va également à <strong>M. RATIARSON Venot</strong>, encadreur pédagogique, à{" "}
-          <strong>l&apos;équipe de l&apos;ADEMA</strong> pour son accueil, aux <strong>membres du jury</strong> pour
-          leur disponibilité, ainsi qu&apos;à <strong>ma famille et mes proches</strong> pour leur soutien tout au long
-          de ce parcours.
-        </p>
-      </motion.div>
+        <ol className="credit-list">
+          {people.map(({ name, role }, idx) => (
+            <motion.li key={name} {...fadeUp(0.2 + idx * 0.06)} className="credit">
+              <span className="credit-number" aria-hidden="true">
+                <Handshake className="w-4 h-4 text-[#96583e]" />
+              </span>
+              <div>
+                <p className="credit-name">{name}</p>
+                <p className="credit-role">{role}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+      </section>
+
+      <motion.p {...fadeUp(0.56)} className="ed-note text-xs sm:text-sm leading-relaxed text-[#4d5d51] max-w-5xl">
+        Ma reconnaissance va également à <strong className="text-[#253a2e]">M. RATIARSON Venot</strong>, encadreur
+        pédagogique, à <strong className="text-[#253a2e]">l&apos;équipe de l&apos;ADEMA</strong> pour son accueil, aux{" "}
+        <strong className="text-[#253a2e]">membres du jury</strong> pour leur disponibilité, ainsi qu&apos;à{" "}
+        <strong className="text-[#253a2e]">ma famille et mes proches</strong> pour leur soutien tout au long de ce
+        parcours.
+      </motion.p>
     </div>
   );
 }
 
 /* =========================================================
-   SLIDE 4 — Introduction (Contexte)
+   SLIDE 4 — Introduction (Contexte) — Lignes éditoriales
    ========================================================= */
 export function Slide04Introduction() {
   const items = [
@@ -248,31 +228,27 @@ export function Slide04Introduction() {
       icon: Plane,
       label: "Introduction",
       text: "Le transport aérien à Madagascar repose sur des redevances aéroportuaires (atterrissage, stationnement, passager, RBFA, balisage, SSLI, SANA, avitaillement...) perçues par l'ADEMA auprès des compagnies aériennes et des fournisseurs de carburant.",
-      accent: false,
     },
     {
       icon: Route,
       label: "Situation actuelle",
       text: "Aujourd'hui, ce traitement repose sur des saisies manuelles, puis calculées sous Excel — un processus lent, sensible aux erreurs et difficile à consolider entre aéroports.",
-      accent: false,
     },
     {
       icon: Target,
       label: "Objectif",
       text: "Concevoir et développer une application web qui automatise et fiabilise la gestion des redevances, avec statistiques et prévisions assistées par IA.",
-      accent: true,
+      highlight: true,
     },
     {
       icon: Zap,
       label: "Enjeu",
       text: "Réduire les erreurs de calcul, accélérer la facturation et permettre un vrai pilotage de l'activité.",
-      accent: false,
     },
     {
       icon: Handshake,
       label: "Cadre du stage",
       text: "Stage de six mois (18 mai – 18 novembre 2026) à l'ADEMA, mené selon une démarche AGILE / SCRUM.",
-      accent: false,
     },
   ];
 
@@ -288,35 +264,26 @@ export function Slide04Introduction() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
         {items.map((item, idx) => {
           const Icon = item.icon;
-          const spanClass = idx < 2 ? "md:col-span-3" : "md:col-span-2";
           return (
             <motion.div
               key={item.label}
-              {...fadeUp(0.14 + idx * 0.08)}
-              className={`${spanClass} ${item.accent ? "slide-card-dark" : "slide-card"} p-4 sm:p-5 flex flex-col gap-2.5`}
+              {...fadeUp(0.14 + idx * 0.07)}
+              className={`py-3.5 border-t border-[#3f533e]/20 flex items-start gap-3.5 ${
+                item.highlight ? "md:col-span-2 ed-note border-t-0 py-3 my-1 bg-white/35 rounded-r-lg pr-4" : ""
+              }`}
             >
-              <div className="flex items-center gap-2.5">
-                <div
-                  className={`w-9 h-9 rounded-lg grid place-items-center shrink-0 ${
-                    item.accent ? "bg-[#ab694b] text-white" : "bg-[#334637]/10 text-[#96583e]"
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                </div>
-                <span
-                  className={`font-mono-label text-xs uppercase tracking-[0.12em] font-semibold ${
-                    item.accent ? "text-[#d4dfc3]" : "text-[#96583e]"
-                  }`}
-                >
+              <div className="credit-number text-[#96583e] mt-0.5">
+                <Icon className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="font-mono-label text-[11px] uppercase tracking-[0.12em] font-bold text-[#96583e]">
                   {item.label}
                 </span>
+                <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1">{item.text}</p>
               </div>
-              <p className={`text-xs sm:text-sm leading-relaxed ${item.accent ? "text-[#fbfaed]/92" : "text-[#253a2e]"}`}>
-                {item.text}
-              </p>
             </motion.div>
           );
         })}
@@ -326,7 +293,7 @@ export function Slide04Introduction() {
 }
 
 /* =========================================================
-   SLIDE 5 — Plan de la présentation (avec Morph vers Séparateurs!)
+   SLIDE 5 — Plan de la présentation (Trajectoire + Morph)
    ========================================================= */
 export function Slide05Plan({ onJump }: { onJump?: (slideIndex: number) => void }) {
   const steps = [
@@ -337,7 +304,7 @@ export function Slide05Plan({ onJump }: { onJump?: (slideIndex: number) => void 
   ];
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-8">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -348,10 +315,9 @@ export function Slide05Plan({ onJump }: { onJump?: (slideIndex: number) => void 
         </motion.h1>
       </div>
 
-      {/* Flight trajectory */}
-      <div className="relative pt-6">
-        <div className="hidden md:flex items-center absolute top-[2.65rem] left-4 right-4 z-0">
-          <div className="w-8 h-8 rounded-full bg-[#334637] text-[#fbfaed] grid place-items-center shrink-0 shadow-sm">
+      <div className="relative pt-4">
+        <div className="hidden md:flex items-center absolute top-[2.35rem] left-0 right-4 z-0">
+          <div className="w-8 h-8 rounded-full bg-[#334637] text-[#fbfaed] grid place-items-center shrink-0">
             <Plane className="w-4 h-4 rotate-45" />
           </div>
           <motion.div
@@ -362,25 +328,27 @@ export function Slide05Plan({ onJump }: { onJump?: (slideIndex: number) => void 
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
           {steps.map((s, idx) => (
             <motion.button
               type="button"
               key={s.num}
               {...fadeUp(0.16 + idx * 0.1)}
               onClick={() => onJump?.(s.target)}
-              className="slide-card p-5 text-left flex flex-col gap-3 hover:-translate-y-1.5 hover:border-[#96583e]/50 transition-all cursor-pointer"
+              className="text-left flex flex-col gap-3 pt-1 group cursor-pointer"
             >
               <motion.div
                 layoutId={`section-badge-${s.num}`}
-                className="w-11 h-11 rounded-full bg-[#334637] text-[#fbfaed] font-mono-label text-sm font-bold grid place-items-center shadow-sm"
+                className="w-11 h-11 rounded-full bg-[#334637] text-[#fbfaed] font-mono-label text-sm font-bold grid place-items-center group-hover:bg-[#96583e] transition-colors"
               >
                 {s.num}
               </motion.div>
-              <motion.h2 layoutId={`section-title-${s.num}`} className="text-lg font-extrabold text-[#253a2e]">
-                {s.title}
-              </motion.h2>
-              <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed">{s.desc}</p>
+              <div className="pt-2 border-t border-[#3f533e]/20">
+                <motion.h2 layoutId={`section-title-${s.num}`} className="text-lg font-extrabold text-[#253a2e]">
+                  {s.title}
+                </motion.h2>
+                <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed mt-1">{s.desc}</p>
+              </div>
             </motion.button>
           ))}
         </div>
@@ -402,8 +370,8 @@ export function Slide06Sep01() {
         >
           01
         </motion.div>
-        <div className="w-12 h-12 rounded-xl bg-white/80 border border-[#3f533e]/20 text-[#96583e] grid place-items-center">
-          <Building2 className="w-6 h-6" />
+        <div className="credit-number w-12 h-12 text-[#96583e]">
+          <Building2 className="w-5 h-5" />
         </div>
       </div>
       <motion.p {...fadeUp(0.1)} className="slide-eyebrow">
@@ -421,7 +389,7 @@ export function Slide06Sep01() {
 }
 
 /* =========================================================
-   SLIDE 7 — Présentation de l'ENI
+   SLIDE 7 — Présentation de l'ENI (Editorial ouvert)
    ========================================================= */
 export function Slide07ENI() {
   return (
@@ -441,66 +409,64 @@ export function Slide07ENI() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-        {/* Highlight KPI */}
-        <motion.div {...fadeUp(0.16)} className="md:col-span-4 slide-card-dark p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <GraduationCap className="w-7 h-7 text-[#d4dfc3]" />
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#d4dfc3]">Depuis 1983</span>
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2 border-t border-[#3f533e]/20">
+        {/* Left editorial stat column */}
+        <motion.div {...fadeUp(0.16)} className="md:col-span-4 flex flex-col justify-between gap-4 md:border-r md:border-[#3f533e]/20 md:pr-6">
           <div>
-            <div className="font-serif-display text-6xl text-[#fbfaed]">40+ ans</div>
-            <p className="text-sm text-[#d4dfc3] mt-1 font-medium">de formation en informatique</p>
+            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#96583e]">Ancienneté</span>
+            <div className="font-serif-display text-6xl sm:text-7xl text-[#253a2e] leading-none mt-1">40+ ans</div>
+            <p className="text-sm text-[#4d5d51] font-medium mt-1">de formation en informatique</p>
           </div>
-          <div className="pt-3 border-t border-white/15 text-xs text-[#fbfaed]/85 space-y-1">
+          <div className="space-y-2 text-xs text-[#4d5d51] pt-3 border-t border-[#3f533e]/15">
             <div className="flex items-center gap-2">
-              <Calendar className="w-3.5 h-3.5 text-[#d98a64]" />
+              <Calendar className="w-3.5 h-3.5 text-[#96583e]" />
               <span>Créée le 24 mai 1983 (décret N° 83-185)</span>
             </div>
             <div className="flex items-center gap-2">
-              <Building2 className="w-3.5 h-3.5 text-[#d98a64]" />
+              <Building2 className="w-3.5 h-3.5 text-[#96583e]" />
               <span>Rattachée à l&apos;Université de Fianarantsoa</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Details */}
-        <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <motion.div {...fadeUp(0.22)} className="slide-card p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#96583e] font-mono-label text-xs uppercase tracking-[0.1em]">
-              <Building2 className="w-4 h-4" /> Identité &amp; Statut
+        {/* Right typographic details */}
+        <div className="md:col-span-8 flex flex-col gap-4">
+          <motion.div {...fadeUp(0.22)} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#96583e] font-bold">
+                <GraduationCap className="w-4 h-4" /> Identité &amp; Statut
+              </div>
+              <p className="text-sm font-bold text-[#253a2e] mt-1.5">ENI — École Nationale d&apos;Informatique, Fianarantsoa</p>
+              <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed mt-1">
+                Établissement d&apos;enseignement supérieur en informatique, rattaché à l&apos;Université de Fianarantsoa.
+              </p>
             </div>
-            <p className="text-sm font-bold text-[#253a2e]">ENI — École Nationale d&apos;Informatique, Fianarantsoa</p>
-            <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed">
-              Établissement d&apos;enseignement supérieur en informatique, rattaché à l&apos;Université de Fianarantsoa.
-            </p>
+            <div>
+              <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#96583e] font-bold">
+                <Search className="w-4 h-4" /> Missions principales
+              </div>
+              <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1.5">
+                Depuis plus de quarante ans, l&apos;ENI forme des ingénieurs et techniciens de haut niveau en informatique
+                et systèmes d&apos;information, au service du développement numérique malgache.
+              </p>
+            </div>
           </motion.div>
 
-          <motion.div {...fadeUp(0.28)} className="slide-card p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#96583e] font-mono-label text-xs uppercase tracking-[0.1em]">
-              <Search className="w-4 h-4" /> Missions principales
+          <motion.div {...fadeUp(0.32)} className="ed-row">
+            <div className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#96583e] font-bold">
+              Pédagogie
             </div>
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
-              Depuis plus de quarante ans, l&apos;ENI forme des ingénieurs et techniciens de haut niveau en informatique
-              et systèmes d&apos;information, au service du développement numérique malgache.
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.34)} className="slide-card p-5 space-y-2 sm:col-span-2">
-            <div className="flex items-center gap-2 text-[#96583e] font-mono-label text-xs uppercase tracking-[0.1em]">
-              <GraduationCap className="w-4 h-4" /> Pédagogie
-            </div>
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1">
               Une formation ancrée dans la pratique, avec des stages de fin d&apos;études menés au sein d&apos;organismes
               publics et privés ; comme celui à l&apos;origine de ce mémoire.
             </p>
           </motion.div>
 
-          <motion.div {...fadeUp(0.4)} className="slide-card-accent px-5 py-3.5 sm:col-span-2 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <motion.div {...fadeUp(0.4)} className="ed-note flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
             <span className="flex items-center gap-2 font-semibold text-[#253a2e]">
               <MapPin className="w-4 h-4 text-[#96583e]" /> Tanambao-Antaninarenina, BP 1487, Fianarantsoa 301
             </span>
-            <span className="flex items-center gap-3 font-mono-label text-xs text-[#334637]">
+            <span className="flex items-center gap-4 font-mono-label text-xs text-[#334637]">
               <span className="inline-flex items-center gap-1"><Globe className="w-3.5 h-3.5 text-[#96583e]" /> www.eni.mg</span>
               <span className="inline-flex items-center gap-1"><Mail className="w-3.5 h-3.5 text-[#96583e]" /> eni@eni.mg</span>
             </span>
@@ -512,11 +478,11 @@ export function Slide07ENI() {
 }
 
 /* =========================================================
-   SLIDE 8 — Mentions et parcours de l'ENI
+   SLIDE 8 — Mentions et parcours de l'ENI (2 colonnes ouvertes)
    ========================================================= */
 export function Slide08MentionsENI() {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div>
         <motion.p {...fadeUp(0)} className="slide-eyebrow">
           <span className="slide-eyebrow-rule" />
@@ -527,17 +493,13 @@ export function Slide08MentionsENI() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <motion.div {...fadeUp(0.16)} className="slide-card p-5 space-y-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#334637] text-[#fbfaed] grid place-items-center">
-              <Layers className="w-4 h-4" />
-            </div>
-            <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] font-bold text-[#334637]">
-              MENTION INFORMATIQUE
-            </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <motion.div {...fadeUp(0.16)} className="space-y-3">
+          <div className="section-heading">
+            <Layers className="w-4 h-4 text-[#96583e]" />
+            <span>MENTION INFORMATIQUE</span>
           </div>
-          <ul className="space-y-2.5">
+          <ul className="divide-y divide-[#3f533e]/18">
             {[
               { text: "Ingénierie Logicielle et Systèmes d'Information (ILSI)", highlight: true },
               { text: "Ingénierie des Systèmes d'Information Intégrés (ISII)", highlight: false },
@@ -545,8 +507,8 @@ export function Slide08MentionsENI() {
             ].map((item) => (
               <li
                 key={item.text}
-                className={`flex items-start gap-2.5 p-2.5 rounded-lg text-sm ${
-                  item.highlight ? "bg-[#334637]/10 border border-[#334637]/25 font-bold text-[#253a2e]" : "text-[#4d5d51]"
+                className={`flex items-start gap-3 py-3 text-sm ${
+                  item.highlight ? "font-extrabold text-[#253a2e]" : "text-[#4d5d51]"
                 }`}
               >
                 <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${item.highlight ? "text-[#96583e]" : "text-[#57664d]"}`} />
@@ -556,22 +518,18 @@ export function Slide08MentionsENI() {
           </ul>
         </motion.div>
 
-        <motion.div {...fadeUp(0.24)} className="slide-card p-5 space-y-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#96583e] text-white grid place-items-center">
-              <Box className="w-4 h-4" />
-            </div>
-            <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] font-bold text-[#96583e]">
-              MENTIONS IA ET EXPERTISE DIGITALE
-            </h2>
+        <motion.div {...fadeUp(0.24)} className="space-y-3">
+          <div className="section-heading">
+            <Box className="w-4 h-4 text-[#96583e]" />
+            <span>MENTIONS IA ET EXPERTISE DIGITALE</span>
           </div>
-          <ul className="space-y-2.5">
+          <ul className="divide-y divide-[#3f533e]/18">
             {[
               "GID : Gouvernance et Ingénierie de Données",
               "OCC : Objets Connectés et Cybersécurité",
               "MDi · ASI : Expertise Digitale : Métiers du Digital, Audit des SI",
             ].map((text) => (
-              <li key={text} className="flex items-start gap-2.5 p-2.5 rounded-lg text-sm text-[#4d5d51]">
+              <li key={text} className="flex items-start gap-3 py-3 text-sm text-[#4d5d51]">
                 <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#57664d]" />
                 <span>{text}</span>
               </li>
@@ -580,22 +538,15 @@ export function Slide08MentionsENI() {
         </motion.div>
       </div>
 
-      <motion.div {...fadeUp(0.34)} className="slide-card-dark p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-        <div>
-          <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#d98a64]">
-            Mention et parcours suivis
-          </div>
-          <p className="text-sm text-[#fbfaed] mt-1.5 leading-relaxed">
-            Mon Master s&apos;inscrit dans le parcours <strong>Génie Logiciel et Bases de Données (GB)</strong>, devenu{" "}
-            <strong>ILSI en 2026</strong>, au cœur des compétences mobilisées pour ce projet.
-          </p>
-        </div>
-        <div className="md:border-l md:border-white/15 md:pl-5">
-          <p className="text-xs sm:text-sm text-[#d4dfc3] leading-relaxed">
-            Ces formations préparent des professionnels aptes à répondre aux besoins du marché numérique malgache et
-            international.
-          </p>
-        </div>
+      <motion.div {...fadeUp(0.34)} className="ed-note grid grid-cols-1 md:grid-cols-2 gap-6 py-1">
+        <p className="text-sm text-[#253a2e] leading-relaxed">
+          Mon Master s&apos;inscrit dans le parcours <strong>Génie Logiciel et Bases de Données (GB)</strong>, devenu{" "}
+          <strong>ILSI en 2026</strong>, au cœur des compétences mobilisées pour ce projet.
+        </p>
+        <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed">
+          Ces formations préparent des professionnels aptes à répondre aux besoins du marché numérique malgache et
+          international.
+        </p>
       </motion.div>
     </div>
   );
@@ -606,7 +557,7 @@ export function Slide08MentionsENI() {
    ========================================================= */
 export function Slide09ADEMA() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <motion.p {...fadeUp(0)} className="slide-eyebrow">
@@ -622,54 +573,55 @@ export function Slide09ADEMA() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
-        <motion.div {...fadeUp(0.16)} className="md:col-span-4 slide-card-dark p-5 flex flex-col justify-between gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2 border-t border-[#3f533e]/20">
+        <motion.div {...fadeUp(0.16)} className="md:col-span-4 flex flex-col justify-between gap-4 md:border-r md:border-[#3f533e]/20 md:pr-6">
           <div>
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#d98a64]">Chiffre clé</span>
-            <div className="font-serif-display text-6xl text-[#fbfaed] mt-1">54</div>
-            <p className="text-sm text-[#d4dfc3] font-medium">plateformes exploitées à travers Madagascar</p>
+            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#96583e]">Chiffre clé</span>
+            <div className="font-serif-display text-7xl text-[#253a2e] leading-none mt-1">54</div>
+            <p className="text-sm text-[#4d5d51] font-medium mt-1">plateformes exploitées à travers Madagascar</p>
           </div>
-          <div className="pt-3 border-t border-white/15 space-y-1.5 text-xs text-[#fbfaed]/85">
-            <div><strong>Statut :</strong> Société anonyme de droit privé</div>
-            <div><strong>Création :</strong> 5 juillet 1990</div>
-            <div><strong>Siège :</strong> Zone Aviation Générale, Ivato — Antananarivo</div>
-            <div><strong>Site web :</strong> www.adema.mg</div>
+          <div className="space-y-1.5 text-xs text-[#4d5d51] pt-3 border-t border-[#3f533e]/15">
+            <div><strong className="text-[#253a2e]">Statut :</strong> Société anonyme de droit privé</div>
+            <div><strong className="text-[#253a2e]">Création :</strong> 5 juillet 1990</div>
+            <div><strong className="text-[#253a2e]">Siège :</strong> Zone Aviation Générale, Ivato — Antananarivo</div>
+            <div><strong className="text-[#253a2e]">Site web :</strong> www.adema.mg</div>
           </div>
         </motion.div>
 
-        <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <motion.div {...fadeUp(0.22)} className="slide-card p-4 space-y-1.5">
-            <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#96583e]">
-              <Plane className="w-4 h-4" /> Missions principales
+        <div className="md:col-span-8 flex flex-col gap-4">
+          <motion.div {...fadeUp(0.22)} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#96583e] font-bold">
+                <Plane className="w-4 h-4" /> Missions principales
+              </div>
+              <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1.5">
+                Gestion, entretien et exploitation des infrastructures aéroportuaires de Madagascar.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
-              Gestion, entretien et exploitation des infrastructures aéroportuaires de Madagascar.
-            </p>
+            <div>
+              <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#96583e] font-bold">
+                <Building2 className="w-4 h-4" /> Service d&apos;accueil
+              </div>
+              <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1.5">
+                <strong>Direction des Systèmes d&apos;Information</strong>, en lien avec la{" "}
+                <strong>Direction du développement commercial</strong>, interlocutrice métier du projet.
+              </p>
+            </div>
           </motion.div>
 
-          <motion.div {...fadeUp(0.28)} className="slide-card p-4 space-y-1.5">
-            <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#96583e]">
-              <Building2 className="w-4 h-4" /> Service d&apos;accueil
-            </div>
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
-              <strong>Direction des Systèmes d&apos;Information</strong>, en lien avec la{" "}
-              <strong>Direction du développement commercial</strong>, interlocutrice métier du projet.
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.34)} className="slide-card p-4 sm:col-span-2 space-y-1.5">
-            <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#57664d]">
+          <motion.div {...fadeUp(0.3)} className="ed-row">
+            <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#57664d] font-bold">
               <MapPin className="w-4 h-4 text-[#96583e]" /> Aéroports principaux
             </div>
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed mt-1">
               Antsiranana • Toliara • Fianarantsoa • Mahajanga • Toamasina • Sainte-Marie • Morondava • Taolagnaro •
               Sambava • Mananjary … et <strong>44 aérodromes</strong> ouverts à la circulation aérienne publique.
             </p>
           </motion.div>
 
-          <motion.div {...fadeUp(0.4)} className="slide-card-accent p-4 sm:col-span-2 flex items-start gap-3">
+          <motion.div {...fadeUp(0.38)} className="ed-note flex items-start gap-2.5 text-xs sm:text-sm text-[#253a2e] leading-relaxed">
             <Search className="w-4 h-4 text-[#96583e] mt-0.5 shrink-0" />
-            <p className="text-xs sm:text-sm text-[#253a2e] leading-relaxed">
+            <p>
               <strong>Place du projet :</strong> Pour chacune de ces plateformes, l&apos;ADEMA collecte les statistiques
               de vols et facture les redevances aéroportuaires — le cœur du système présenté.
             </p>
@@ -681,26 +633,30 @@ export function Slide09ADEMA() {
 }
 
 /* =========================================================
-   SLIDE 10 — Services et missions de l'ADEMA
+   SLIDE 10 — Services et missions de l'ADEMA (Grille éditoriale ouverte)
    ========================================================= */
 export function Slide10ServicesADEMA() {
   const services = [
     {
+      num: "01",
       icon: Shield,
       title: "Exploitation",
       desc: "Coordonner les intervenants et suivre les opérations aériennes sur les plateformes.",
     },
     {
+      num: "02",
       icon: Cog,
       title: "Infrastructures",
       desc: "Entretenir, maintenir et développer les infrastructures aéroportuaires.",
     },
     {
+      num: "03",
       icon: TrendingUp,
       title: "Activités aéronautiques",
       desc: "Mouvements d'aéronefs, passagers et fret (statistiques FSA) et valorisation extra-aéronautique.",
     },
     {
+      num: "04",
       icon: FileSpreadsheet,
       title: "Facturation",
       desc: "Facturer les redevances, principale source de financement : atterrissage, stationnement, passager, RBFA...",
@@ -720,28 +676,27 @@ export function Slide10ServicesADEMA() {
         </motion.h1>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
         {services.map((s, idx) => {
           const Icon = s.icon;
           return (
             <motion.div
               key={s.title}
-              {...fadeUp(0.16 + idx * 0.09)}
-              className={`${s.highlight ? "slide-card-dark" : "slide-card"} p-5 flex flex-col gap-3.5`}
+              {...fadeUp(0.16 + idx * 0.08)}
+              className={`py-5 border-t border-[#3f533e]/22 flex items-start gap-4 ${
+                s.highlight ? "ed-note border-t-0 bg-white/40 rounded-r-xl pr-4 my-1" : ""
+              }`}
             >
-              <div
-                className={`w-11 h-11 rounded-xl grid place-items-center ${
-                  s.highlight ? "bg-[#ab694b] text-white" : "bg-[#334637]/10 text-[#96583e]"
-                }`}
-              >
-                <Icon className="w-5 h-5" />
+              <div className={`credit-number ${s.highlight ? "bg-[#334637] text-[#fbfaed] border-[#334637]" : "text-[#96583e]"}`}>
+                <Icon className="w-4 h-4" />
               </div>
-              <h2 className={`text-lg font-extrabold ${s.highlight ? "text-[#fbfaed]" : "text-[#253a2e]"}`}>
-                {s.title}
-              </h2>
-              <p className={`text-xs sm:text-sm leading-relaxed ${s.highlight ? "text-[#d4dfc3]" : "text-[#4d5d51]"}`}>
-                {s.desc}
-              </p>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-label text-[10px] text-[#96583e]">{s.num}</span>
+                  <h2 className="text-lg font-extrabold text-[#253a2e]">{s.title}</h2>
+                </div>
+                <p className="text-xs sm:text-sm text-[#4d5d51] leading-relaxed mt-1">{s.desc}</p>
+              </div>
             </motion.div>
           );
         })}
