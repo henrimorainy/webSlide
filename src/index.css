@@ -1,0 +1,598 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  font-family: Manrope, system-ui, sans-serif;
+  color: #253a2e;
+  background: #f0f0f0;
+  font-synthesis: none;
+  --ink: #253a2e;
+  --deep-green: #334637;
+  --muted: #4d5d51;
+  --olive: #57664d;
+  --copper: #96583e;
+  --line: rgb(63 83 62 / 21%);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.19, 0.76, 0.24, 1);
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+}
+
+::selection {
+  color: var(--ink);
+  background: #d4dfc3;
+}
+
+.slide {
+  min-height: 100svh;
+  background: #f0f0f0 url("./assets/fond-joint.svg?inline") center / 100% 100% no-repeat;
+  overflow: clip;
+}
+
+.slide:fullscreen {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-attachment: local;
+}
+
+.slide[data-presentation="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  background-attachment: local;
+}
+
+.slide[data-presentation="true"] .topbar,
+.slide[data-presentation="true"] .slide-footer {
+  border-color: transparent;
+}
+
+.slide[data-presentation="true"] .flight-brand,
+.slide[data-presentation="true"] .slide-footer {
+  visibility: hidden;
+}
+
+.slide-shell {
+  width: min(87.5%, 1440px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3.35vh, 2.5rem) clamp(1.25rem, 2.9vh, 2.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar,
+.slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar {
+  padding-bottom: 1.19rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.flight-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.flight-brand-icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--deep-green);
+  color: #fbfaed;
+}
+
+.flight-brand-icon svg {
+  width: 1.42rem;
+  height: 1.42rem;
+}
+
+.flight-brand-copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.flight-brand-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.flight-brand-caption,
+.eyebrow,
+.slide-footer {
+  font-family: var(--mono);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.flight-brand-caption {
+  font-size: 0.625rem;
+  letter-spacing: 0.115em;
+  color: var(--muted);
+}
+
+.slide-controls {
+  display: flex;
+  gap: 0.58rem;
+  flex-shrink: 0;
+}
+
+.control {
+  height: 2.625rem;
+  padding-inline: 0.92rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.52rem;
+  color: var(--deep-green);
+  font-size: 0.77rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.control svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 320ms var(--ease-out);
+}
+
+.control-replay {
+  background-color: rgb(255 255 255 / 18%);
+}
+
+.control-fullscreen {
+  border-color: var(--deep-green);
+  background: var(--deep-green);
+  color: #fff9ef;
+}
+
+@media (hover: hover) {
+  .control-replay:hover {
+    border-color: rgb(63 83 62 / 37%);
+    background-color: rgb(255 255 255 / 62%);
+  }
+
+  .control-replay:hover svg { transform: rotate(-26deg); }
+
+  .control-fullscreen:hover {
+    border-color: #435a47;
+    background-color: #435a47;
+  }
+
+  .control-fullscreen:hover svg { transform: scale(1.1); }
+}
+
+.control:active { transform: translateY(1px); }
+
+.control:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.slide-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: clamp(19.5rem, 41vh, 27rem);
+  isolation: isolate;
+}
+
+.intro-copy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(0.25rem, 0.85vh, 0.75rem);
+}
+
+.eyebrow {
+  font-size: clamp(0.68rem, 0.86vw, 0.79rem);
+  letter-spacing: 0.15em;
+}
+
+.intro-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--copper);
+  animation: soft-rise 750ms var(--ease-out) both;
+}
+
+.intro-eyebrow span {
+  width: 1.72rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: rule-in 900ms var(--ease-out) both;
+}
+
+.title-window {
+  width: max-content;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(4.75rem, 8.9vw, 9.4rem);
+  margin: 0.085em 0 0.075em -0.02em;
+  padding: 0.025em 0.08em 0.09em 0.02em;
+  overflow: clip;
+}
+
+.title-window h1 {
+  line-height: 0.94;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  animation: title-in 920ms 85ms var(--ease-out) both;
+}
+
+.title-window h1 span {
+  color: #ab694b;
+}
+
+.intro-lede {
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.23vw, 1.18rem);
+  font-weight: 550;
+  line-height: 1.65;
+  animation: soft-rise 820ms 235ms var(--ease-out) both;
+}
+
+.flight-art {
+  position: absolute;
+  inset: 50% -0.9% auto auto;
+  width: min(49.5%, 41rem);
+  aspect-ratio: 620 / 380;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.flight-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.radar-grid {
+  stroke: #566b4f;
+  stroke-width: 0.95;
+  opacity: 0.32;
+  transform-origin: 52.4% 49.5%;
+  animation: chart-in 1100ms var(--ease-out) both;
+}
+
+.track-reveal {
+  stroke-dasharray: 1 1;
+  animation: track-in 1450ms 135ms var(--ease-out) both;
+}
+
+.flight-track {
+  stroke: #a66a4d;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 6;
+  opacity: 0.77;
+}
+
+.waypoint {
+  stroke: #a66a4d;
+  stroke-width: 1;
+  fill: #f4eee6;
+}
+
+.waypoint-center { fill: #a66a4d; }
+.waypoint-start { animation: fade-in 500ms 150ms ease both; }
+.waypoint-end { animation: fade-in 680ms 900ms ease both; }
+
+.waypoint-pulse {
+  fill: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waypoint-pulse 1.4s 1.23s ease-out both;
+}
+
+.aircraft-enter {
+  position: absolute;
+  top: 17.9%;
+  left: 9.5%;
+  width: 81%;
+  animation: takeoff 1440ms 100ms var(--ease-out) both;
+}
+
+.aircraft {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.86) drop-shadow(0 16px 12px rgb(47 63 48 / 21%));
+  animation: glide 2.3s 1.54s ease-in-out both;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--olive);
+  animation: soft-rise 720ms 310ms var(--ease-out) both;
+}
+
+.section-heading svg {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+  color: var(--copper);
+}
+
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 0.45rem;
+  background: var(--line);
+  transform-origin: left;
+  animation: rule-in 1150ms 315ms var(--ease-out) both;
+}
+
+.credit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.8rem, 5.2vw, 5.2rem);
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credit {
+  display: flex;
+  gap: clamp(0.76rem, 1.13vw, 1.1rem);
+  align-items: center;
+  min-height: clamp(4.35rem, 9.3vh, 5.85rem);
+  padding-block: 0.55rem;
+  animation: soft-rise 770ms calc(365ms + var(--order) * 76ms) var(--ease-out) both;
+}
+
+.credit:nth-child(n + 3) { border-top: 1px solid var(--line); }
+
+.credit-number {
+  display: grid;
+  width: clamp(1.94rem, 2.58vw, 2.45rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgb(69 89 63 / 28%);
+  border-radius: 50%;
+  color: var(--olive);
+  background: rgb(255 255 255 / 14%);
+  font: 500 0.71rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.credit-name {
+  color: var(--ink);
+  font-size: clamp(0.96rem, 1.27vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.35;
+}
+
+.credit-role {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: clamp(0.82rem, 1.04vw, 1.02rem);
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+.slide-footer {
+  padding-top: 1.05rem;
+  margin-top: clamp(1.05rem, 3.2vh, 2.15rem);
+  border-top: 1px solid var(--line);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.footer-location,
+.folio {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-location svg {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+  color: var(--olive);
+}
+
+.folio strong {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--deep-green);
+  white-space: nowrap;
+}
+
+@keyframes soft-rise {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(79%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rule-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes chart-in {
+  from { opacity: 0; transform: scale(0.89); }
+  to { opacity: 0.32; transform: scale(1); }
+}
+
+@keyframes track-in {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes waypoint-pulse {
+  0% { opacity: 0; transform: scale(0.9); }
+  20% { opacity: 0.5; }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+
+@keyframes takeoff {
+  0% { opacity: 0; transform: translate(-21%, 30%) rotate(-10deg) scale(0.86); }
+  25% { opacity: 0.87; }
+  72% { transform: translate(1%, -2.25%) rotate(0.6deg) scale(1.015); }
+  100% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
+}
+
+@keyframes glide {
+  0%, 100% { transform: translateY(0); }
+  48% { transform: translateY(-0.39rem) rotate(0.35deg); }
+}
+
+@media (min-width: 761px) and (max-height: 740px) {
+  .intro { min-height: clamp(15rem, 41vh, 19rem); }
+  .flight-art { width: min(49.5%, 84vh, 41rem); }
+  .title-window { font-size: clamp(4.5rem, min(8.9vw, 17vh), 8.2rem); }
+  .credit { min-height: clamp(3.9rem, 9.4vh, 5rem); }
+}
+
+@media (min-width: 761px) and (max-width: 880px) {
+  .title-window { font-size: clamp(4.25rem, 8.9vw, 4.9rem); }
+}
+
+@media (max-width: 760px) {
+  .slide-shell { width: calc(100% - 2 * clamp(1rem, 5.6vw, 2.7rem)); }
+  .topbar { padding-bottom: 1rem; }
+
+  .intro {
+    min-height: 0;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: clamp(2rem, 7vw, 3.75rem);
+    padding-bottom: 0.9rem;
+  }
+
+  .flight-art {
+    position: relative;
+    inset: auto;
+    width: min(106%, 33rem);
+    align-self: center;
+    transform: none;
+    margin-block: 0.4rem -0.3rem;
+  }
+
+  .title-window { font-size: clamp(2.5rem, 13.7vw, 6.5rem); }
+  .intro-lede { font-size: clamp(0.92rem, 2.7vw, 1.09rem); }
+  .credit-list { grid-template-columns: minmax(0, 1fr); }
+  .credit:nth-child(2) { border-top: 1px solid var(--line); }
+  .credit { min-height: 4.25rem; }
+  .credit-number { width: 2rem; }
+  .credit-name { font-size: clamp(0.84rem, 3.58vw, 1.1rem); }
+  .credit-role { font-size: clamp(0.78rem, 3.1vw, 0.95rem); }
+  .slide-footer { font-size: 0.59rem; letter-spacing: 0.085em; }
+}
+
+@media (max-width: 560px) {
+  .topbar { gap: 0.55rem; }
+  .flight-brand { gap: 0.55rem; }
+  .flight-brand-icon { width: 2.4rem; height: 2.4rem; border-radius: 0.62rem; }
+  .flight-brand-icon svg { width: 1.26rem; height: 1.26rem; }
+  .flight-brand-name { font-size: 0.89rem; }
+  .flight-brand-caption { font-size: 0.53rem; letter-spacing: 0.07em; }
+  .slide-controls { gap: 0.38rem; }
+  .control { width: 2.5rem; height: 2.5rem; padding: 0; }
+  .control span, .folio > span { display: none; }
+  .folio strong { padding-left: 0; border-left: 0; }
+}
+
+@media (min-width: 761px) and (max-height: 535px) and (orientation: landscape) {
+  .slide-shell { padding-block: 0.65rem; }
+  .topbar { padding-bottom: 0.55rem; }
+  .flight-brand-icon { width: 2rem; height: 2rem; border-radius: 0.55rem; }
+  .flight-brand-icon svg { width: 1.12rem; height: 1.12rem; }
+  .control { height: 2.03rem; }
+  .intro { min-height: clamp(7.5rem, 33vh, 8.5rem); }
+  .title-window { font-size: clamp(3.2rem, min(8.3vw, 15.7vh), 6.6rem); }
+  .intro-lede { font-size: 0.88rem; }
+  .flight-art { width: min(45%, 68vh); }
+  .credit-list { margin-top: 0.3rem; }
+  .credit { min-height: 2.85rem; padding-block: 0.3rem; }
+  .credit-name { font-size: 0.81rem; }
+  .credit-role { margin-top: 0.13rem; font-size: 0.72rem; }
+  .credit-number { width: 1.65rem; font-size: 0.63rem; }
+  .slide-footer { padding-top: 0.45rem; margin-top: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .slide *, .slide *::before, .slide *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .control:hover svg, .control:active { transform: none; }
+}
+
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  .slide {
+    position: static !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .slide-controls { display: none; }
+  .slide[data-presentation="true"] .flight-brand,
+  .slide[data-presentation="true"] .slide-footer { visibility: visible; }
+}
